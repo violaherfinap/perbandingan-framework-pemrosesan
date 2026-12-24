@@ -1,0 +1,16 @@
+{
+  "python": "3.12.5",
+  "pandas": "3.1.2",
+  "dask": "2026.11.0",
+  "polars": "2.2.0",
+  "pyarrow": "26.0.1",
+  "numpy": "2.5.5",
+  "dataset_format": "Parquet",
+  "dataset_path": "data/processed/trips.parquet",
+  "dataset_size_bytes": 45619443,
+  "framework_threads": 4,
+  "polars_max_threads_env": "4",
+  "dask_scheduler": "threads",
+  "dask_blocksize": "16MB",
+  "task2_plan_verbosity": "n/a"
+}

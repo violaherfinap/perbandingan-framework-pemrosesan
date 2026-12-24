@@ -1,0 +1,54 @@
+{
+  "all_ok": true,
+  "mismatches": [],
+  "rows_returned": {
+    "Q1_full_scan": {
+      "Pandas": 1,
+      "Dask": 1,
+      "Polars": 1
+    },
+    "Q2_filter_aggregation": {
+      "Pandas": 4,
+      "Dask": 4,
+      "Polars": 4
+    },
+    "Q3_projection": {
+      "Pandas": 1,
+      "Dask": 1,
+      "Polars": 1
+    },
+    "Q4_time_series": {
+      "Pandas": 31,
+      "Dask": 31,
+      "Polars": 31
+    },
+    "Q5_top_n": {
+      "Pandas": 10,
+      "Dask": 10,
+      "Polars": 10
+    }
+  },
+  "tolerance": {
+    "rel_tol": 1e-09,
+    "abs_tol": 1e-05
+  },
+  "query_descriptions": {
+    "Q1_full_scan": "Agregasi seluruh baris (COUNT dan SUM) pada beberapa kolom numerik.",
+    "Q2_filter_aggregation": "Filter trip_distance, total_amount, dan passenger_count lalu agregasi per payment_type.",
+    "Q3_projection": "Hanya membaca tiga kolom (pickup_datetime, PULocationID, total_amount) tanpa filter.",
+    "Q4_time_series": "Agregasi harian pada Januari 2024 berdasarkan tanggal pickup.",
+    "Q5_top_n": "Sepuluh zona pickup dengan jumlah perjalanan terbanyak beserta rata-rata jarak."
+  },
+  "protocol": {
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "seed": 42,
+    "order": "pasangan query-framework diacak dengan seed tetap",
+    "timing_scope": "end-to-end: baca file + eksekusi query + materialisasi hasil",
+    "task2_format": "Parquet",
+    "framework_threads": 4,
+    "dask_scheduler": "threads",
+    "dask_blocksize": "16MB",
+    "polars_lazy": true
+  }
+}
